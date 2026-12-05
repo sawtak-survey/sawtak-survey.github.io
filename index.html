@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>رأيك | استبيان مجهول</title>
+<style>
+:root{--pink:#e0558d;--rose:#5a3a63;--ink:#f1e6f5;--card:#241830}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.75;
+background:radial-gradient(1200px 600px at 80% -10%,#4a2150 0%,transparent 60%),linear-gradient(180deg,#150f1f 0%,#1d1228 100%);min-height:100vh;overflow-x:hidden}
+.bg span{position:fixed;font-size:24px;opacity:.5;animation:float 9s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(10deg)}}
+@keyframes pop{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 14px 50px}
+.faces{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:6px 0 14px}
+.faces figure{margin:0;overflow:hidden;border:3px solid #3a2646;box-shadow:0 8px 26px rgba(0,0,0,.55);animation:pop .6s ease both}
+.faces img{display:block;width:100%;height:100%;object-fit:cover}
+.f1{width:92px;height:120px;border-radius:46px 46px 18px 18px;animation-delay:.1s!important}
+.f2{width:112px;height:150px;border-radius:56px 56px 20px 20px;animation-delay:.25s!important}
+.f3{width:92px;height:120px;border-radius:46px 46px 18px 18px;animation-delay:.4s!important}
+h1{font-size:25px;text-align:center;margin:0 0 6px;color:#ffb3d1;line-height:1.45}
+.lead{text-align:center;margin:0 0 4px;font-size:16px;color:#cdb8d8}
+.card{background:var(--card);border-radius:26px;padding:18px 16px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid #3a2646;animation:pop .5s ease both}
+label{display:block;font-weight:700;color:#ffc2da;font-size:17px;margin-bottom:6px}
+.sm{font-weight:400;color:#a58ab4;font-size:13.5px}
+input[type=number],textarea{width:100%;border-radius:18px;border:2px solid var(--rose);padding:12px 14px;font-size:17px;font-family:inherit;background:#1a1224;color:var(--ink)}
+input[type=number]{max-width:150px;text-align:center}
+textarea{min-height:200px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--pink)}
+.field{margin-bottom:18px}
+.btn{width:100%;border:0;border-radius:99px;padding:14px;font-size:19px;font-weight:700;font-family:inherit;color:#fff;cursor:pointer;
+background:linear-gradient(135deg,#e0558d,#f58a6b);box-shadow:0 6px 16px rgba(224,85,141,.4);transition:.15s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
+.note{display:flex;gap:8px;align-items:flex-start;background:#1d2b27;border:1px solid #2f5a4c;border-radius:18px;padding:10px 12px;font-size:14px;color:#9fe0c4;margin-top:14px}
+.msg{text-align:center;margin-top:10px;font-size:15px;color:#ffb3d1}
+.thanks{text-align:center}.thanks h2{color:#ffb3d1;margin:8px 0}
+.hide{display:none!important}
+footer{text-align:center;font-size:12.5px;color:#8f77a0;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+::placeholder{color:#7d6590}
+.faces figure{filter:saturate(.95)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span style="top:8%;right:6%">✦</span><span style="top:34%;left:4%;animation-delay:1s;color:#ffb3d1">✧</span><span style="top:62%;right:4%;animation-delay:2s;color:#ffb3d1">✦</span><span style="top:84%;left:6%;animation-delay:3s">✧</span></div>
+<main>
+  <div class="faces" aria-hidden="true">
+    <figure class="f1"><img src="p3.jpg" alt=""></figure>
+    <figure class="f2"><img src="p1.jpg" alt=""></figure>
+    <figure class="f3"><img src="p2.jpg" alt=""></figure>
+  </div>
+  <h1>رأيك يفرق</h1>
+  <p class="lead">استبيان قصير عن الذوق في اللبس والإحساس بيه.<br>اكتبي بصراحة، من غير أي اسم.</p>
+
+  <form class="card" id="form" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="age">السن <span class="sm">(رقم فقط)</span></label>
+      <input type="number" id="age" inputmode="numeric" min="1" max="99" placeholder="25">
+    </div>
+    <div class="field">
+      <label for="free">اكتبي اللي أنتِ عايزاه براحتك</label>
+      <textarea id="free" maxlength="3000" placeholder="اكتبي هنا"></textarea>
+    </div>
+    <button class="btn" id="go" type="submit">إرسال</button>
+    <div class="msg hide" id="msg"></div>
+    <div class="note">🔒 <span>مفيش اسم ولا إيميل ولا رقم تليفون ولا تسجيل دخول ولا كوكيز. ردك بيوصل من غير أي حاجة تعرّف مين كتبته.</span></div>
+  </form>
+
+  <section class="card thanks hide" id="thanks">
+    <div style="font-size:44px;color:#ffb3d1">✦</div>
+    <h2>شكراً على وقتك</h2>
+    <p id="tmsg">رأيك وصل من غير أي اسم أو معلومة تدل عليكِ.</p>
+  </section>
+  <footer>استبيان مجهول الهوية</footer>
+</main>
+<script>
+/* مكان حفظ الإجابات: سيبه فاضي = مفيش حاجة بتتبعت */
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxM_nerCbC58C6B-eKUvdJQdulzlH6GH1Y9E-0nu9YLJfS_ZbWI62GH6721IX_QmuXqsw/exec";
+const form=document.getElementById("form"),msg=document.getElementById("msg"),go=document.getElementById("go");
+function show(t){msg.textContent=t;msg.classList.remove("hide")}
+function done(t){form.classList.add("hide");document.getElementById("tmsg").textContent=t;document.getElementById("thanks").classList.remove("hide");scrollTo({top:0,behavior:"smooth"})}
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const age=document.getElementById("age").value.trim();
+  const free=document.getElementById("free").value.trim();
+  if(!age&&!free){show("اكتبي السن أو رأيك الأول");return}
+  if(age&&!(/^\d{1,2}$/.test(age)&&+age>=1)){show("اكتبي السن كرقم صحيح");return}
+  if(age&&+age<18){done("شكراً على اهتمامك. الاستبيان ده للسيدات من 18 سنة فأكتر، ومفيش حاجة اتبعتت.");return}
+  go.disabled=true;go.textContent="جاري الإرسال...";
+  let ok=false;
+  if(SUBMIT_URL){
+    try{await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({age:age,free:free})});ok=true}catch(err){ok=false}
+  }
+  if(SUBMIT_URL&&!ok){go.disabled=false;go.textContent="إرسال";show("حصلت مشكلة في الإرسال. جرّبي تاني بعد شوية.");return}
+  done(SUBMIT_URL?"رأيك وصل من غير أي اسم أو معلومة تدل عليكِ.":"دي نسخة تجريبية ومفيش حاجة اتبعتت.");
+});
+</script>
+</body>
+</html>
